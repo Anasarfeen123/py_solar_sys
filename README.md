@@ -1,75 +1,44 @@
-# 🌌  py_solar_sys (Solar system Sandbox Lite)
+# Solar System Sandbox
 
-A 2D gravity simulation built with **Python** and **Pygame** where you can spawn planets, launch them with velocity, and watch them orbit, collide, or merge into bigger bodies. Think of it as a tiny version of *Universe Sandbox* — but coded from scratch!
+A small gravity simulator in Python and Pygame. Add planets, press play and see whether they orbit, drift away or crash into each other.
 
----
+<p align="center"><img src="assets/demo.png" width="560" alt="Planets tracing their paths around a star"></p>
 
-## ✨ Features
-- 🖱️ **Click & drag spawning**: drag sets initial velocity, so you can throw planets into orbit.
-- 🪐 **Newtonian gravity**: all bodies pull on each other realistically.
-- ☀️ **Stars vs planets**: stars act as massive bodies; planets can merge into bigger ones.
-- 💥 **Merging**: collisions conserve momentum, creating larger bodies.
-- 🎥 **Camera controls**:
-  - Scroll → zoom in/out
-  - Right/Middle drag → pan
-  - `SPACE` → pause/unpause
-  - `F` → toggle fullscreen
-  - `Q` → quit simulation
+## Run it
 
----
+You need Python 3.9 or newer.
 
-## 🎮 Demo
-Example:  
-![demo png](assets/demo.png)
-
----
-
-## 🔧 Installation & Running
-
-Clone the repo:
 ```bash
 git clone https://github.com/Anasarfeen123/py_solar_sys.git
 cd py_solar_sys
-```
-
-Install dependencies:
-```bash
 pip install -r requirements.txt
+python main.py
 ```
 
-Run the simulation:
-```bash
-python3 main.py
-```
+It opens fullscreen and **paused**, with a star and two planets. Press <kbd>Space</kbd> to start.
 
----
+## Controls
 
-## 📂 Project Structure
-```bash
-gravity-sim/
-│── planetarybody.py      # Planet & Star classes (physics, collisions, drawing)
-│── main.py               # Main simulation loop & controls
-│── requirements.txt      # Dependencies (pygame)
-│── README.md             # This file
-│── assets/               # screenshots, GIFs
-```
+| Input | Action |
+|---|---|
+| <kbd>Space</kbd> | Pause or resume |
+| Click | Add a planet |
+| <kbd>Shift</kbd> + click | Add a planet in a circular orbit around the star |
+| Scroll | Zoom |
+| Right or middle drag | Move the view |
+| <kbd>K</kbd> / <kbd>L</kbd> | Speed time up / slow it down |
+| <kbd>F</kbd> | Switch fullscreen on or off |
+| <kbd>Q</kbd> | Quit |
 
----
+## How it works
 
-## 🚀 Future Features
+Every body pulls on every other one with Newtonian gravity. When two collide they merge into a bigger one, and their momentum is conserved. Sizes, masses and distances are chosen to be fun to watch and aren't to scale.
 
-- 🌑 Black holes (supermassive objects that swallow anything nearby)
+The physics is in `planetarybody.py`; the window and controls are in `main.py`.
 
-- 🌠 Supernovas (stars exploding into smaller planets/debris)
+## Ideas for later
 
-- 🎾 Elastic collision mode (bouncy planets instead of merging)
-
-- 🎲 Random universe generator
-
-- 💾 Save/load custom universes
-
----
-
-## 🧑‍💻 Author
-
-Built with ❤️ by <b> [Anas](https://github.com/Anasarfeen123/py_solar_sys) </b>
+- Drag to throw a planet
+- Black holes and supernovas
+- Bouncing instead of merging
+- Saving and loading your own systems

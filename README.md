@@ -1,44 +1,66 @@
-# Solar System Sandbox
+# Marble Universe
 
-A small gravity simulator in Python and Pygame. Add planets, press play and see whether they orbit, drift away or crash into each other.
+A solar system you can mess with. It starts with the planets where they are today. Then you throw in marbles, stars and black holes, and gravity does the rest.
 
-<p align="center"><img src="assets/demo.png" width="560" alt="Planets tracing their paths around a star"></p>
+**Try it: https://anasarfeen123.github.io/py_solar_sys/**
 
-## Run it
+![Glass marbles circling the Sun on a teal rubber sheet, with a dotted line showing where a new one will go](docs/screenshot.png)
 
-You need Python 3.9 or newer.
+## What you can do
+
+- **Tap** an empty spot to add a marble in orbit, or **drag and let go** to throw one. Dots show where it will go.
+- **Tap a marble** to see its orbit in days and kilometres, change its weight, follow it or remove it.
+- **Try a ready-made system:** Jupiter as a star, a passing star, two suns, or three stars chasing each other in a figure of eight.
+- **Choose what crashes do:** marbles join up or bounce off.
+- **Copy a link** that opens your system exactly as it is.
+
+| Key | Action |
+|---|---|
+| <kbd>Space</kbd> | Pause or play |
+| <kbd>K</kbd> / <kbd>L</kbd> | Faster / slower |
+| <kbd>+</kbd> / <kbd>-</kbd>, arrows | Zoom, move |
+| <kbd>Delete</kbd> | Remove the chosen marble |
+
+## What's real and what isn't
+
+**Real:** every marble pulls on every other with Newton's gravity. The planets start from [JPL's approximate orbits](https://ssd.jpl.nasa.gov/planets/approx_pos.html), with real masses, distances and speeds. The tests check that:
+
+- Earth lines up with Mars, Jupiter, Saturn and Neptune on the days it really did, to within 1°
+- each planet's year is within 1.5% of the real one
+- after running for 10 years, Mercury to Saturn are within 2° of where JPL's orbits put them
+
+**Not real:** the marbles are hugely oversized, so crashes happen far too easily. Everything is flat, there are no moons, and nothing follows Einstein. The dents in the sheet are only a picture of gravity.
+
+## How it works
+
+Plain JavaScript with no dependencies.
+
+| File | What it does |
+|---|---|
+| `site/physics.js` | Gravity, orbits and crashes. It takes smaller steps when marbles pass close together. |
+| `site/scenes.js` | Planet data, ready-made systems and share links |
+| `site/draw.js` | The sheet, marbles and trails |
+| `site/app.js` | Mouse, touch, keys and buttons |
 
 ```bash
 git clone https://github.com/Anasarfeen123/py_solar_sys.git
 cd py_solar_sys
+python3 -m http.server -d site     # then open http://localhost:8000
+npm test
+```
+
+## The Python original
+
+This began as a small Pygame sandbox, which is still in [`desktop/`](desktop).
+
+```bash
+cd desktop
 pip install -r requirements.txt
 python main.py
 ```
 
-It opens fullscreen and **paused**, with a star and two planets. Press <kbd>Space</kbd> to start.
+It opens fullscreen and paused. <kbd>Space</kbd> starts it, a click adds a planet, <kbd>Shift</kbd> + click adds one in orbit, and <kbd>Q</kbd> quits.
 
-## Controls
+## Credits
 
-| Input | Action |
-|---|---|
-| <kbd>Space</kbd> | Pause or resume |
-| Click | Add a planet |
-| <kbd>Shift</kbd> + click | Add a planet in a circular orbit around the star |
-| Scroll | Zoom |
-| Right or middle drag | Move the view |
-| <kbd>K</kbd> / <kbd>L</kbd> | Speed time up / slow it down |
-| <kbd>F</kbd> | Switch fullscreen on or off |
-| <kbd>Q</kbd> | Quit |
-
-## How it works
-
-Every body pulls on every other one with Newtonian gravity. When two collide they merge into a bigger one, and their momentum is conserved. Sizes, masses and distances are chosen to be fun to watch and aren't to scale.
-
-The physics is in `planetarybody.py`; the window and controls are in `main.py`.
-
-## Ideas for later
-
-- Drag to throw a planet
-- Black holes and supernovas
-- Bouncing instead of merging
-- Saving and loading your own systems
+Made by Anas Arfeen. [MIT licensed](LICENSE). The font is Baloo 2, under the SIL Open Font License.

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marble Universe: a solar system you can mess with</title>
+<meta name="description" content="Real gravity on a rubber sheet. Start with the planets where they are today, then throw in marbles, stars and black holes.">
+<meta property="og:title" content="Marble Universe"><meta property="og:description" content="Start with the real solar system. Then throw things at it.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head><body>
+<canvas id="sheet" aria-label="The sheet. Tap an empty spot to add a marble, or use the Add button." role="img"></canvas>
+<header><h1>Marble Universe</h1>
+  <div class="pick"><select id="scene" aria-label="Choose a system"></select><button type="button" id="reset">Restart</button></div>
+  <p id="about"></p></header>
+<div class="corner"><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="helpopen" aria-label="How it works">?</button></div>
+<p id="say" role="status"></p>
+<aside id="card" aria-label="Chosen marble" hidden>
+  <button type="button" id="close" aria-label="Close">×</button><h2 id="name"></h2><p id="orbit"></p><p id="facts"></p>
+  <label for="mass" id="weight"></label><input type="range" id="mass" min="-7" max="1.3" step="0.02">
+  <div><button type="button" id="follow" aria-pressed="false">Follow</button><button type="button" id="remove">Remove</button></div>
+</aside>
+<section class="bar" aria-label="Controls">
+  <div class="add"><div id="kinds" role="group" aria-label="Marble to throw"></div><button type="button" id="drop">Add</button><button type="button" id="undo" disabled>Undo</button></div>
+  <div class="time"><button type="button" id="play">Play</button><label><span id="speedtext"></span><input type="range" id="speed" min="0" step="1" aria-label="Speed"></label><span id="clock"></span></div>
+  <div class="more"><select id="crash" aria-label="When marbles crash"><option value="merge">Crashes join</option><option value="bounce">Crashes bounce</option></select><button type="button" id="share">Copy link</button></div>
+</section>
+<details class="all"><summary>All marbles</summary><div id="marbles"></div></details>
+<dialog id="help" aria-labelledby="helptitle"><h2 id="helptitle">How it works</h2>
+  <ul><li><b>Tap an empty spot</b> to add a marble that circles whatever pulls hardest there.</li><li><b>Drag, then let go</b> to throw one. The dots show where it will go.</li><li><b>Tap a marble</b> to see its orbit, change its weight or follow it.</li><li><b>Pinch or scroll</b> to zoom. Move with two fingers, the right mouse button or the arrow keys.</li><li><b>Keys:</b> Space pauses, K and L change speed, Delete removes.</li></ul>
+  <h3>What's real</h3><p>The gravity is Newton's, with every marble pulling on every other. The planets start where NASA's Jet Propulsion Laboratory says they are today, with their real masses and speeds.</p>
+  <h3>What isn't</h3><p>The marbles are hugely oversized, so crashes happen far too easily. The sheet is flat, so the small tilts between orbits are missing, and so are moons. The dents are only a picture: heavier marbles sink deeper, but real space isn't a rubber sheet. Nothing here follows Einstein, so black holes are just very heavy marbles that always win.</p>
+  <p>Made by Anas Arfeen. <a href="https://github.com/Anasarfeen123/py_solar_sys">See the code</a>.</p><button type="button" id="helpclose">Got it</button></dialog>
+</body></html>

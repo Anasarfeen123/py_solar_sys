@@ -1,10 +1,16 @@
+<div align="center">
+
 # Marble Universe
 
 A solar system you can mess with. It starts with the planets where they are today. Then you throw in marbles, stars and black holes, and gravity does the rest.
 
-**Try it: https://anasarfeen123.github.io/py_solar_sys/**
+[![Try it in your browser](https://img.shields.io/badge/Try%20it%20in%20your%20browser-a84b00?style=for-the-badge)](https://anasarfeen123.github.io/py_solar_sys/)
+
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-59636e)](LICENSE)
 
 ![Glass marbles circling the Sun on a teal rubber sheet, with a dotted line showing where a new one will go](docs/screenshot.png)
+
+</div>
 
 ## What you can do
 
